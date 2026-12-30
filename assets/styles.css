@@ -1,8 +1,11 @@
 /* Walk With Ease Iowa. Shared styles. Edit here, then run tools\build_site.py */
 :root{
-  --ink:#12324A; --blue:#1F5F8B; --blue-dark:#174A6E; --sky:#E6F0F6; --mist:#F6F9FB;
-  --sun:#F2A541; --sun-soft:#FDF1DC; --coral:#C2452A; --coral-dark:#A23820;
-  --leaf:#2E7D5B; --leaf-soft:#E3F2EA; --line:#D5E0E8; --text:#22313C; --muted:#566673;
+  /* Arthritis Foundation palette: green #07AC59 (from the Walk With Ease logo), black and white.
+     --blue is the darker green used for buttons and links so white text stays readable.
+     --coral is Iowa State cardinal, used sparingly as the one accent. Names kept from the first theme. */
+  --af-green:#07AC59; --ink:#1B1B1B; --blue:#06733D; --blue-dark:#045A2F; --sky:#E7F6EE; --mist:#F7FAF8;
+  --sun:#07AC59; --sun-soft:#EDF8F2; --coral:#C8102E; --coral-dark:#9E0C24;
+  --leaf:#1B1B1B; --leaf-soft:#E7F6EE; --line:#D6E2DB; --text:#262B28; --muted:#58635D;
   --radius:14px; --max:1120px;
 }
 *{box-sizing:border-box}
@@ -38,10 +41,10 @@ nav.main a{display:block;padding:8px 12px;border-radius:999px;text-decoration:no
 nav.main a:hover{background:var(--sky);color:var(--ink)}
 nav.main a[aria-current="page"]{background:var(--blue);color:#fff}
 
-.hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 55%,#2C7FA8 100%);color:#fff;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#034424 0%,var(--blue) 55%,#07924C 100%);color:#fff;position:relative;overflow:hidden}
 .hero .wrap{position:relative;padding-top:64px;padding-bottom:72px}
 .hero h1{color:#fff;max-width:17em}
-.hero p.lead{font-size:1.2rem;max-width:38em;color:#EAF3F8}
+.hero p.lead{font-size:1.2rem;max-width:38em;color:#EAF7F0}
 .hero .path{position:absolute;right:-40px;bottom:-10px;width:520px;max-width:60%;opacity:.28;pointer-events:none}
 .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);margin-bottom:10px}
 .page-head{background:var(--sky);border-bottom:1px solid var(--line)}
@@ -93,7 +96,7 @@ section.band.alt .card{background:var(--mist)}
 .note.blue{background:var(--sky);border-left-color:var(--blue)}
 .todo{background:#FFF4F1;border:1px dashed var(--coral);border-radius:8px;padding:10px 14px;font-size:.9rem;color:#7A2A18;margin:0 0 1em}
 .todo::before{content:"To confirm: ";font-weight:700}
-.placeholder{background:repeating-linear-gradient(45deg,var(--sky),var(--sky) 12px,#DCE9F1 12px,#DCE9F1 24px);border:1px dashed var(--blue);border-radius:var(--radius);min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--blue-dark);font-weight:600;padding:20px;font-size:.95rem}
+.placeholder{background:repeating-linear-gradient(45deg,var(--sky),var(--sky) 12px,#D5EDE0 12px,#D5EDE0 24px);border:1px dashed var(--blue);border-radius:var(--radius);min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--blue-dark);font-weight:600;padding:20px;font-size:.95rem}
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
 table.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -176,3 +179,54 @@ nav.main .has-sub>a::after{content:" \25BE";font-size:.8em}
 .cc-mini{font-size:.85rem;color:var(--muted)}
 .cc-empty{color:var(--muted);margin:0}
 .cc .btn{padding:10px 16px;font-size:.92rem}
+
+
+/* ---- Arthritis Foundation theme ---- */
+h1,h2,.brand-name,.vision .statement{font-family:"Merriweather",Georgia,serif}
+h1{font-weight:900;letter-spacing:0}
+h2{font-weight:700}
+.btn-primary{background:var(--blue)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-blue{background:var(--ink)}
+.btn-blue:hover{background:#000}
+a:hover{color:var(--blue-dark)}
+.eyebrow,.draft-bar strong{color:#8FE3B5}
+.page-head .eyebrow{color:var(--blue)}
+.brand-logo{height:60px;width:auto;display:block}
+.brand-name{font-size:1.5rem;border-left:2px solid var(--line);padding-left:14px}
+.brand-name>span:first-child{color:var(--ink)}
+header.site{border-bottom:3px solid var(--af-green)}
+.door{border-top-color:var(--af-green)}
+.door.d2{border-top-color:var(--ink)}
+.door.d3{border-top-color:var(--coral)}
+.tag{color:var(--blue-dark)}
+.tag.local{background:#FBE9EC;color:#8A0B20}
+.vision{background:var(--ink);color:#E4E9E6}
+.vision .card{background:#2A2D2B;border-color:#3C413E;color:#E4E9E6}
+.vision .card h3{color:#8FE3B5}
+.stat .v{color:var(--blue)}
+.note{border-left-color:var(--af-green)}
+.steps li::before{background:var(--blue)}
+.s-open{background:var(--coral);color:#fff}
+.s-offered{background:var(--blue);color:#fff}
+.s-leader{background:#A5DFC0;color:var(--ink)}
+.s-online{background:#E6EAE8;color:#4E5853}
+.tile:hover,.tile:focus-visible{outline-color:var(--ink)}
+.cc{border-top-color:var(--af-green)}
+footer.site{background:var(--ink);color:#D5DBD8}
+.family{border-top-color:#3C413E}
+.logo-row a{display:inline-flex}
+.logo-row.chips img{background:#fff;padding:6px 10px;border-radius:8px}
+.logo-row img{max-height:none}
+.photo{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.hero .btn-primary{background:var(--ink)}
+.hero .btn-primary:hover{background:#000}
+
+/* ---- header: official "Walk with Ease" lettering, then Iowa ---- */
+.brand-lockup{display:flex;flex-direction:column;gap:5px}
+.brand-line{display:flex;align-items:center;gap:10px}
+.brand-word{height:34px;width:auto;display:block}
+.brand-iowa{font-family:"Figtree","Segoe UI",Arial,sans-serif;font-weight:800;font-size:2.05rem;line-height:1;color:#000;letter-spacing:-.01em;white-space:nowrap}
+.brand-lockup .brand-sub{color:var(--muted);text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:600}
+@media(max-width:520px){.brand-word{height:26px}.brand-iowa{font-size:1.55rem}}
+.wrap.head-row{padding-left:22px;padding-right:22px}
