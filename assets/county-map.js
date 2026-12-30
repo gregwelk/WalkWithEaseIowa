@@ -74,6 +74,7 @@
       h+='<div class="btn-row">';
       if(co){
         if(okLink(r.coalition_link)) h+='<a class="btn btn-primary" href="'+esc(r.coalition_link)+'">View web page</a>';
+        else if(cfg.activateEmail) h+='<a class="btn btn-ghost" href="mailto:'+esc(cfg.activateEmail)+'?subject='+encodeURIComponent("Activate a coalition web page for "+name+" County")+'">Activate a web page</a>';
         else if(cfg.activateLink) h+='<a class="btn btn-ghost" href="'+esc(cfg.activateLink)+'">Activate a web page</a>';
         $("card").innerHTML=h+'</div>'; return }
       if(okLink(r.coalition_link)) h+='<a class="btn btn-ghost" href="'+esc(r.coalition_link)+'">View web page</a>';
