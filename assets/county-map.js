@@ -38,12 +38,19 @@
     if(s==="forming") return ["offered","Coalition forming"];
     if(s==="interested") return ["leader","Opted in for support"];
     return ["online","Not yet opted in"] }
+  function peopleStatus(r){
+    var n=num(r.participants);
+    if(n>=50) return ["open","50 or more participants"];
+    if(n>=20) return ["offered","20 to 49 participants"];
+    if(n>0) return ["leader","1 to 19 participants"];
+    return ["online","None recorded yet"] }
   var LEGEND={
+    participants:[["open","50 or more participants"],["offered","20 to 49 participants"],["leader","1 to 19 participants"],["online","None recorded yet"]],
     leaders:[["open","Program open for sign-up"],["offered","Has offered group programs"],["leader","Trained leader"],["online","Online program only"]],
     coalitions:[["open","Active coalition"],["offered","Coalition forming"],["leader","Opted in for support"],["online","Not yet opted in"]]};
 
   function mount(root){
-    var cfg=root.dataset, view=cfg.view||"leaders", D={}, extra=0, sel=null;
+    var cfg=root.dataset, view=cfg.view||"leaders", D={}, C={}, extra=0, sel=null;
     var $=function(r){return root.querySelector('[data-r="'+r+'"]')};
     function people(n){return n===0?"0":n<5?"Fewer than 5":n.toLocaleString("en-US")}
 
@@ -53,33 +60,40 @@
       var subj=encodeURIComponent("Walk With Ease in "+name+" County");
       var h='<div class="cc-head"><h3>'+esc(name)+' County</h3><span class="cc-tag s-'+ls[0]+'">'+ls[1]+'</span></div>';
       h+='<dl class="cc-facts"><div><dt>Trained leaders</dt><dd>'+t+'</dd></div><div><dt>Group programs offered</dt><dd>'+p+'</dd></div><div><dt>People enrolled</dt><dd>'+people(n)+'</dd></div></dl>';
-      if(r.organization_types) h+='<p><strong>Who leads here:</strong> '+esc(r.organization_types)+'</p>';
-      if(r.local_contact) h+='<p><strong>Local contact:</strong> '+esc(r.local_contact)+'</p>';
-      if(t>0&&!r.local_contact) h+='<p>We will put you in touch with the trained leader in this county.</p>';
-      if(t===0) h+='<p>No trained leader here yet. Anyone in '+esc(name)+' County can start the free online program today.</p>';
+      var cs2=C[name]||[];
+      if(cs2.length){
+        h+='<h4 class="cc-sub">Contact information</h4><ul class="cc-contacts">'+cs2.map(function(c){
+          var ok=/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(c.email||"");
+          return '<li><strong>'+esc(c.name)+'</strong>'+(c.organization?'<span>'+esc(c.organization)+'</span>':'')+(ok?'<a href="mailto:'+esc(c.email)+'?subject='+subj+'">'+esc(c.email)+'</a>':'')+'</li>'}).join("")+'</ul>' }
+      else if(r.local_contact) h+='<h4 class="cc-sub">Contact information</h4><p>'+esc(r.local_contact)+'</p>';
+      else if(t>0) h+='<h4 class="cc-sub">Contact information</h4><p>We will put you in touch with the trained leader in this county.</p>';
+      if(t===0&&!cs2.length) h+='<p>No trained leader here yet. Anyone in '+esc(name)+' County can start the free online program today.</p>';
       if(r.coalition_name||cs[0]!=="online") h+='<p><strong>Coalition:</strong> '+(okLink(r.coalition_link)?'<a href="'+esc(r.coalition_link)+'">'+esc(r.coalition_name||cs[1])+'</a>':esc(r.coalition_name||cs[1]))+' <span class="cc-mini">('+cs[1]+')</span></p>';
       if(r.notes) h+='<p>'+esc(r.notes)+'</p>';
       h+='<div class="btn-row">';
       if(okLink(r.sign_up_link)) h+='<a class="btn btn-primary" href="'+esc(r.sign_up_link)+'" target="_blank" rel="noopener">Sign up in '+esc(name)+' County</a>';
-      else if(t>0) h+='<a class="btn btn-primary" href="mailto:'+esc(cfg.email)+'?subject='+subj+'">Ask about a program here</a>';
-      h+='<a class="btn btn-blue" href="'+esc(cfg.selfLink)+'" target="_blank" rel="noopener">Start the online program</a>';
-      h+='<a class="btn btn-ghost" href="'+esc(cfg.leadLink)+'">'+(t>0?"Add a leader":"Become the first leader")+'</a>';
+      else if(t>0&&!cs2.length) h+='<a class="btn btn-primary" href="mailto:'+esc(cfg.email)+'?subject='+subj+'">Ask about a program here</a>';
+      h+='<a class="btn btn-blue" href="'+esc(cfg.selfLink)+'" target="_blank" rel="noopener">Click here to enroll in the online Self-Directed program</a>';
+      h+='<a class="btn btn-ghost" href="'+esc(cfg.leadLink)+'">'+(t>0?"Become a leader":"Become the first leader")+'</a>';
       if(view==="coalitions"&&cs[0]==="online") h+='<a class="btn btn-ghost" href="'+esc(cfg.coalitionLink)+'">Opt in for coalition support</a>';
       h+='</div>';
       $("card").innerHTML=h }
 
     function render(){
       root.querySelectorAll("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===view)});
-      var st=view==="leaders"?leaderStatus:coalitionStatus, tot={t:0,c:0,p:0,n:extra,co:0};
+      var st=view==="leaders"?leaderStatus:view==="participants"?peopleStatus:coalitionStatus, tot={t:0,c:0,p:0,n:extra,co:0};
       Object.keys(D).forEach(function(k){var r=D[k];tot.t+=num(r.trained_leaders);tot.c+=num(r.trained_leaders)>0?1:0;tot.p+=num(r.programs_delivered);tot.n+=num(r.participants);tot.co+=coalitionStatus(r)[0]!=="online"?1:0});
       var of99=' <span class="of">of 99</span>';
-      var stats=view==="leaders"?[["Counties with a trained leader",tot.c+of99],["Trained leaders",tot.t],["Group programs offered",tot.p],["People enrolled",tot.n.toLocaleString("en-US")]]
+      var cp=0;Object.keys(D).forEach(function(k){cp+=num(D[k].participants)>0?1:0});
+      var stats=view==="leaders"?[["Counties with a trained leader",tot.c+of99],["Trained leaders",tot.t],["Group programs offered",tot.p]]
+                :view==="participants"?[["People enrolled",tot.n.toLocaleString("en-US")],["Counties with participants",cp+of99],["Group programs offered",tot.p]]
                                 :[["Counties opted in for coalition support",tot.co+of99],["Counties with a trained leader",tot.c+of99],["Trained leaders",tot.t]];
       $("stats").innerHTML=stats.map(function(s){return '<div class="cm-stat"><div class="k">'+s[0]+'</div><div class="v">'+s[1]+'</div></div>'}).join("");
       $("grid").innerHTML=G.map(function(g){
-        var r=D[g[0]]||{}, s=st(r), v=view==="leaders"?num(r.trained_leaders):"";
+        var r=D[g[0]]||{}, s=st(r), pn=num(r.participants), v=view==="leaders"?num(r.trained_leaders):view==="participants"?(pn===0?"":pn<5?"<5":pn):"";
         var pos="grid-column:"+(g[3]+1)+";grid-row:"+(g[2]+1)+(g[4]?" / span "+g[4]:"")+";";
         var tip=g[0]+" County: "+s[1]+(view==="leaders"?", "+v+" trained leader"+(v===1?"":"s"):"");
+        if(view==="participants") tip=g[0]+" County: "+(pn===0?"no participants recorded":pn<5?"fewer than 5 participants":pn+" participants");
         return '<button type="button" class="tile s-'+s[0]+(sel===g[0]?" on":"")+'" style="'+pos+'" data-c="'+esc(g[0])+'" aria-label="'+esc(tip)+'" aria-pressed="'+(sel===g[0])+'" title="'+esc(tip)+'"><span class="c">'+g[1]+'</span><span class="n">'+(v||"")+'</span></button>' }).join("");
       $("legend").innerHTML=LEGEND[view].map(function(l){return '<div><span class="s-'+l[0]+'"></span>'+l[1]+'</div>'}).join("");
       $("pick").value=sel||"";
@@ -99,6 +113,11 @@
       var want=decodeURIComponent((location.hash.match(/county=([^&]+)/)||[])[1]||"");
       if(names[want]) sel=want;
       render();
+      if(cfg.contacts) fetch(cfg.contacts,{cache:"no-cache"}).then(function(r){return r.ok?r.text():""}).then(function(t2){
+        var rw=parseCSV(t2), hd=(rw.shift()||[]).map(function(h){return h.trim()});
+        rw.forEach(function(row){var o={};hd.forEach(function(h,i){o[h]=(row[i]||"").trim()});
+          if(names[o.county]&&o.name)(C[o.county]=C[o.county]||[]).push(o)});
+        render() }).catch(function(){});
     }).catch(function(){$("card").innerHTML='<p class="cc-empty">The county data could not be loaded. Please refresh the page.</p>'});
   }
   document.querySelectorAll("[data-county-map]").forEach(mount);
