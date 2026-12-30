@@ -58,8 +58,9 @@
       var r=D[name]; if(!r){$("card").innerHTML="";return}
       var ls=leaderStatus(r), cs=coalitionStatus(r), t=num(r.trained_leaders), p=num(r.programs_delivered), n=num(r.participants);
       var subj=encodeURIComponent("Walk With Ease in "+name+" County");
-      var h='<div class="cc-head"><h3>'+esc(name)+' County</h3><span class="cc-tag s-'+ls[0]+'">'+ls[1]+'</span></div>';
-      h+='<dl class="cc-facts"><div><dt>Trained leaders</dt><dd>'+t+'</dd></div><div><dt>Group programs offered</dt><dd>'+p+'</dd></div><div><dt>People enrolled</dt><dd>'+people(n)+'</dd></div></dl>';
+      var co=view==="coalitions", tg=co?cs:ls;
+      var h='<div class="cc-head"><h3>'+esc(name)+' County</h3><span class="cc-tag s-'+tg[0]+'">'+tg[1]+'</span></div>';
+      if(!co) h+='<dl class="cc-facts"><div><dt>Trained leaders</dt><dd>'+t+'</dd></div><div><dt>Group programs offered</dt><dd>'+p+'</dd></div><div><dt>People enrolled</dt><dd>'+people(n)+'</dd></div></dl>';
       var cs2=C[name]||[];
       if(cs2.length){
         h+='<h4 class="cc-sub">Contact information</h4><ul class="cc-contacts">'+cs2.map(function(c){
@@ -67,15 +68,19 @@
           return '<li><strong>'+esc(c.name)+'</strong>'+(c.organization?'<span>'+esc(c.organization)+'</span>':'')+(ok?'<a href="mailto:'+esc(c.email)+'?subject='+subj+'">'+esc(c.email)+'</a>':'')+'</li>'}).join("")+'</ul>' }
       else if(r.local_contact) h+='<h4 class="cc-sub">Contact information</h4><p>'+esc(r.local_contact)+'</p>';
       else if(t>0) h+='<h4 class="cc-sub">Contact information</h4><p>We will put you in touch with the trained leader in this county.</p>';
-      if(t===0&&!cs2.length) h+='<p>No trained leader here yet. Anyone in '+esc(name)+' County can start the free online program today.</p>';
+      if(t===0&&!cs2.length&&!co) h+='<p>No trained leader here yet. Anyone in '+esc(name)+' County can start the free online program today.</p>';
       if(r.coalition_name||cs[0]!=="online") h+='<p><strong>Coalition:</strong> '+(okLink(r.coalition_link)?'<a href="'+esc(r.coalition_link)+'">'+esc(r.coalition_name||cs[1])+'</a>':esc(r.coalition_name||cs[1]))+' <span class="cc-mini">('+cs[1]+')</span></p>';
       if(r.notes) h+='<p>'+esc(r.notes)+'</p>';
       h+='<div class="btn-row">';
+      if(co){
+        if(okLink(r.coalition_link)) h+='<a class="btn btn-primary" href="'+esc(r.coalition_link)+'">View web page</a>';
+        else if(cfg.activateLink) h+='<a class="btn btn-ghost" href="'+esc(cfg.activateLink)+'">Activate a web page</a>';
+        $("card").innerHTML=h+'</div>'; return }
+      if(okLink(r.coalition_link)) h+='<a class="btn btn-ghost" href="'+esc(r.coalition_link)+'">View web page</a>';
       if(okLink(r.sign_up_link)) h+='<a class="btn btn-primary" href="'+esc(r.sign_up_link)+'" target="_blank" rel="noopener">Sign up in '+esc(name)+' County</a>';
       else if(t>0&&!cs2.length) h+='<a class="btn btn-primary" href="mailto:'+esc(cfg.email)+'?subject='+subj+'">Ask about a program here</a>';
       h+='<a class="btn btn-blue" href="'+esc(cfg.selfLink)+'" target="_blank" rel="noopener">Click here to enroll in the online Self-Directed program</a>';
       h+='<a class="btn btn-ghost" href="'+esc(cfg.leadLink)+'">'+(t>0?"Become a leader":"Become the first leader")+'</a>';
-      if(view==="coalitions"&&cs[0]==="online") h+='<a class="btn btn-ghost" href="'+esc(cfg.coalitionLink)+'">Opt in for coalition support</a>';
       h+='</div>';
       $("card").innerHTML=h }
 

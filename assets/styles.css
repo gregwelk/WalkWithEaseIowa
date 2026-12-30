@@ -41,7 +41,7 @@ nav.main a{display:block;padding:8px 12px;border-radius:999px;text-decoration:no
 nav.main a:hover{background:var(--sky);color:var(--ink)}
 nav.main a[aria-current="page"]{background:var(--blue);color:#fff}
 
-.hero{background:linear-gradient(135deg,#034424 0%,var(--blue) 55%,#07924C 100%);color:#fff;position:relative;overflow:hidden}
+.hero{background:var(--af-green);color:#fff;position:relative;overflow:hidden}
 .hero .wrap{position:relative;padding-top:64px;padding-bottom:72px}
 .hero h1{color:#fff;max-width:17em}
 .hero p.lead{font-size:1.2rem;max-width:38em;color:#EAF7F0}
@@ -237,3 +237,12 @@ footer.site{background:var(--ink);color:#D5DBD8}
 .cc-contacts li{display:flex;flex-direction:column;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--mist);font-size:.95rem;line-height:1.4}
 .cc-contacts li span{color:var(--muted)}
 .cc-contacts li a{word-break:break-all}
+
+/* ---- Home banner: solid Arthritis Foundation green ---- */
+.hero .eyebrow{color:#fff}
+.hero p.lead{color:#fff;font-weight:500}
+.hero h1{text-shadow:none}
+.hero .btn-light{min-width:11.5em;text-align:center;justify-content:center}
+.hero-second{margin-top:14px}
+.btn-map{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-map:hover{background:#000;color:#fff}
